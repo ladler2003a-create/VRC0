@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VRC Tier 0 Screening App</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">VRC screening</p>
+        <h1>Tier 0 Low-Burden Screening</h1>
+      </div>
+      <div class="actions">
+        <button id="loadExample" type="button">Load Tokyo Example</button>
+        <button id="resetForm" type="button">Reset</button>
+        <button id="exportJson" type="button">Export JSON</button>
+        <button id="printReport" type="button">Print Report</button>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="workspace" aria-label="Screening form">
+        <div class="project-panel">
+          <label>
+            Screening type
+            <select id="screeningType"></select>
+          </label>
+          <label>
+            Project / activity / bond name
+            <input id="projectName" type="text" placeholder="Enter project name">
+          </label>
+        </div>
+
+        <nav id="sectionTabs" class="tabs" aria-label="Question sections"></nav>
+        <div id="questionList" class="question-list"></div>
+      </section>
+
+      <aside class="report" aria-label="Live output report">
+        <div class="result-card">
+          <p class="eyebrow">Automated Tier 0 result</p>
+          <h2 id="tier0Result">Incomplete / not yet assessed</h2>
+          <p id="interpretation">Complete the applicant response column before relying on this report.</p>
+        </div>
+
+        <div class="meter-block">
+          <div class="meter-row">
+            <span>Core Tier 0</span>
+            <strong id="tier0Score">0 / 0</strong>
+          </div>
+          <div class="meter" aria-hidden="true"><span id="tier0Meter"></span></div>
+          <div class="meter-row subtle">
+            <span>Threshold</span>
+            <span>80% unconditional pass</span>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <div>
+            <span>Fatal blockers</span>
+            <strong id="fatalBlockers">0</strong>
+          </div>
+          <div>
+            <span>Split needed</span>
+            <strong id="splitFlag">No</strong>
+          </div>
+          <div>
+            <span>Tier 1 readiness</span>
+            <strong id="tier1Readiness">Low</strong>
+          </div>
+          <div>
+            <span>Provenance yes</span>
+            <strong id="provenanceYes">0</strong>
+          </div>
+        </div>
+
+        <section class="report-section">
+          <h3>Evidence Position</h3>
+          <p id="evidencePosition"></p>
+        </section>
+
+        <section class="report-section">
+          <h3>Tier 1 Implication</h3>
+          <p id="tier1Implication"></p>
+        </section>
+
+        <section class="report-section">
+          <h3>Basis Counts</h3>
+          <dl id="basisCounts"></dl>
+        </section>
+
+        <section class="report-section">
+          <h3>Items To Review</h3>
+          <ul id="reviewItems"></ul>
+        </section>
+      </aside>
+    </main>
+
+    <script src="app-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
